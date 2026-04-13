@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login SITO - UTL</title>
+    <!-- Importamos iconos de Font Awesome para que se vea igual -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Lado Izquierdo - Formulario */
+        .login-section {
+            width: 50%;
+            background-color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+            z-index: 2;
+        }
+
+        .logo-container {
+            width: 120px;
+            margin-bottom: 20px;
+        }
+
+        .logo-container img {
+            width: 100%;
+        }
+
+        .welcome-text {
+            color: #008f82; /* Color verde/teja de la UTL */
+            font-size: 32px;
+            font-weight: bold;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-bottom: 20px;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #888;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 15px 15px 15px 45px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .input-group .eye-icon {
+            left: auto;
+            right: 15px;
+            cursor: pointer;
+        }
+
+        .login-btn {
+            width: 100%;
+            max-width: 400px;
+            padding: 15px;
+            background-color: #008f82;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .login-btn:hover {
+            background-color: #006d63;
+        }
+
+        .forgot-password {
+            margin-top: 20px;
+            color: #008f82;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .footer-text {
+            margin-top: 50px;
+            color: #888;
+            font-size: 12px;
+        }
+
+        .info-section {
+            width: 50%;
+            background-color: #002878; /* Azul oscuro */
+            background-image: linear-gradient(rgba(0, 40, 120, 0.8), rgba(0, 40, 120, 0.8)), 
+                              url(leon.png); /* Imagen de león genérica */
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            position: relative;
+            /* Curva blanca */
+            border-top-left-radius: 50% 100%;
+            border-bottom-left-radius: 50% 100%;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .info-section h1 {
+            font-size: 80px;
+            letter-spacing: 15px;
+            margin-bottom: 10px;
+        }
+
+        .info-section p {
+            font-size: 18px;
+            font-weight: 300;
+        }
+
+        @media (max-width: 768px) {
+            body { flex-direction: column; }
+            .login-section, .info-section { width: 100%; height: 50vh; }
+            .info-section { border-radius: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="login-section">
+        <div class="logo-container">
+            <img src="logo.png" alt="UTL Logo">
+        </div>
+        
+        <h2 class="welcome-text">Bienvenid@</h2>
+
+        <div class="input-group">
+            <i class="fa-solid fa-user-graduate"></i>
+            <input type="text" id="usuario" placeholder="Usuario / Matrícula">
+        </div>
+
+        <div class="input-group">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="password" placeholder="Contraseña">
+            <i class="fa-solid fa-eye eye-icon"></i>
+        </div>
+
+        <button class="login-btn" onclick="redirigir()">Iniciar Sesión</button>
+
+        <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+
+        <p class="footer-text">© UTL 2026</p>
+    </div>
+
+    <div class="info-section">
+        <h1>SITO</h1>
+        <p>Sistema de Informacion Tactico Operativo</p>
+    </div>
+
+    <script>
+        function redirigir() {
+            const miEnlace = "https://sito.utleon.edu.mx/"; 
+            
+            const user = document.getElementById('usuario').value;
+            if(user === "") {
+                alert("Por favor ingresa tu usuario");
+            } else {
+                window.location.href = miEnlace;
+            }
+        }
+    </script>
+</body>
+</html>
